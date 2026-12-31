@@ -122,10 +122,9 @@ export const entityApi = http => ({
 
   /**
    * Delete assets, shots, edits and concepts of the project: Zou skips the
-   * entities of other types. Without force, an asset, a shot or an edit that
-   * has tasks is only marked as canceled. One that is already canceled, and
-   * every concept, is deleted with its tasks (removeConcept without force
-   * only cancels a concept that has tasks).
+   * entities of other types. Without force, an entity that has tasks is only
+   * marked as canceled, and stays canceled if it already is (up to Zou 1.2.1,
+   * the canceled entities and all the concepts were deleted with their tasks).
    * @param {Model} project
    * @param {Model[]} entities
    * @param {{force?: boolean, signal?: AbortSignal}} [options] force also
